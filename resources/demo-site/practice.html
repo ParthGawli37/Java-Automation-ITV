@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation practice</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #2c2620; background: #f8f5f0; }
+  .note { background: #2c2620; color: #fff; padding: 6px 20px; font-size: 14px; }
+  main { max-width: 860px; margin: 24px auto; padding: 0 20px; }
+  section { background: #fff; border: 1px solid #e2dacf; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  h1 { font-size: 26px; } h2 { font-size: 18px; margin: 0 0 10px; }
+  button { font: inherit; padding: 8px 14px; border: 1px solid #a2551c; border-radius: 6px; background: #fff; color: #8a4513; cursor: pointer; }
+  input, textarea { font: inherit; padding: 8px 10px; border: 1px solid #b5a896; border-radius: 6px; }
+  table { border-collapse: collapse; } th, td { border: 1px solid #e2dacf; padding: 6px 12px; text-align: left; }
+  .drag { display: flex; gap: 30px; margin-top: 14px; } .drag div { width: 120px; padding: 24px 10px; text-align: center; border-radius: 8px; }
+  #draggable { background: #f0dcc6; cursor: grab; } #droppable { border: 2px dashed #a2551c; }
+  .last { margin-top: 500px; }
+</style>
+</head>
+<body>
+<div class="note">Local practice page for test automation.</div>
+<main>
+<h1>Automation practice</h1>
+<section><h2>Text</h2>
+  <label for="name">Name</label> <input id="name" value="Your name"><br><br>
+  <label for="textarea">Address</label> <textarea id="textarea"></textarea></section>
+<section><h2>Mouse</h2>
+  <button type="button" class="dropbtn">Point Me</button> <span id="menu" hidden>Mobiles, Laptops</span>
+  <button type="button" id="copy">Copy Text</button> <span id="copied"></span>
+  <div class="drag"><div id="draggable">Drag me</div><div id="droppable">Drop here</div></div></section>
+<section><h2>Alerts and windows</h2>
+  <button type="button" id="alertBtn">Simple Alert</button> <button type="button" id="confirmBtn">Confirmation Alert</button>
+  <button type="button" id="promptBtn">Prompt Alert</button> <button type="button" id="newTab">New Tab</button>
+  <button type="button" id="PopUp">Popup Windows</button> <button type="button" name="start">START</button> <p id="answer"></p></section>
+<section><h2>Books</h2>
+  <table name="BookTable"><tbody>
+    <tr><th>BookName</th><th>Author</th><th>Subject</th><th>Price</th></tr>
+    <tr><td>Learn Selenium</td><td>Amit</td><td>Selenium</td><td>300</td></tr>
+    <tr><td>Learn Java</td><td>Mukesh</td><td>Java</td><td>500</td></tr>
+    <tr><td>Learn JS</td><td>Animesh</td><td>Javascript</td><td>300</td></tr>
+    <tr><td>Master In Selenium</td><td>Mukesh</td><td>Selenium</td><td>3000</td></tr>
+  </tbody></table></section>
+<section><h2>Running programs</h2>
+  <p>The rows and columns change places each time the page opens.</p>
+  <table id="taskTable"><thead><tr></tr></thead><tbody></tbody></table></section>
+<section class="last"><h2>Links</h2><a href="#merrymoonmary">merrymoonmary</a></section>
+<script>
+const $ = id => document.getElementById(id);
+document.querySelector('.dropbtn').addEventListener('mouseover', () => { $('menu').hidden = false; });
+$('copy').addEventListener('dblclick', () => { $('copied').textContent = 'Copied'; });
+$('draggable').addEventListener('mousedown', event => {
+  event.preventDefault();
+  document.addEventListener('mouseup', end => {
+    if (end.target === $('droppable')) $('droppable').textContent = 'Dropped!';
+  }, { once: true });
+});
+$('alertBtn').addEventListener('click', () => alert('I am an alert box!'));
+$('confirmBtn').addEventListener('click', () => { $('answer').textContent = confirm('Press a button!') ? 'You pressed OK!' : 'You pressed Cancel!'; });
+$('promptBtn').addEventListener('click', () => { $('answer').textContent = 'Hello ' + prompt('Please enter your name:', 'Harry Potter'); });
+$('newTab').addEventListener('click', () => window.open('/login', '_blank'));
+$('PopUp').addEventListener('click', () => window.open('/loader', '_blank', 'width=600,height=400'));
+const shuffle = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
+const columns = ['Name', ...shuffle(['CPU (%)', 'Memory (MB)', 'Network (Mbps)', 'Disk (MB/s)'])];
+const values = { 'CPU (%)': 3.5, 'Memory (MB)': 120.4, 'Network (Mbps)': 1.2, 'Disk (MB/s)': 0.6 };
+document.querySelector('#taskTable thead tr').innerHTML = columns.map(c => `<th>${c}</th>`).join('');
+document.querySelector('#taskTable tbody').innerHTML = shuffle(['Chrome', 'Firefox', 'System', 'Internet Explorer'])
+  .map((name, i) => `<tr>${columns.map(c => `<td>${c === 'Name' ? name : (values[c] * (i + 1)).toFixed(1)}</td>`).join('')}</tr>`).join('');
+</script>
+</main>
+</body>
+</html>

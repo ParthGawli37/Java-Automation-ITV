@@ -3,7 +3,6 @@ package selenium;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
 
 public class AdvanceOperatios {
@@ -11,14 +10,11 @@ public class AdvanceOperatios {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		//Setting the chrome driver path for Java project to locate
-		System.setProperty("webdriver.chrome.driver", "C:\\Users\\parth\\Browser_WebDrivers\\chromedriver-win64\\chromedriver.exe");
+		WebDriver driver = Browser.start();
 		
-		WebDriver driver = new ChromeDriver();
-		
-		driver.manage().window().maximize();
 		
 		//
-		driver.get("https://testautomationpractice.blogspot.com/");
+		driver.get(Browser.address("practice", "https://testautomationpractice.blogspot.com/"));
 		
 //		WebElement rbMale = driver.findElement(By.id("male"));
 //		rbMale.click();
@@ -40,17 +36,16 @@ public class AdvanceOperatios {
 		WebElement btnPointMe = driver.findElement(By.className("dropbtn"));
 		WebElement btnCopyText = driver.findElement(By.xpath("//button[text()='Copy Text']"));
 		WebElement srcDrag = driver.findElement(By.id("draggable"));
-		WebElement dstDrop = driver.findElement(By.id("Droppable"));
+		WebElement dstDrop = driver.findElement(By.id("droppable"));
 		
 		act.dragAndDrop(srcDrag, dstDrop).perform();
+		System.out.println("After the drag, the drop target says - " + dstDrop.getText());
 		act.moveToElement(btnPointMe).perform();
 		act.contextClick(btnPointMe).perform();
 		act.doubleClick(btnCopyText).perform();
 		
+		Browser.close(driver);
 		
-		
-		
-
 	}
 
 }

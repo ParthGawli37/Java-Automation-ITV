@@ -4,20 +4,16 @@ import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
 
 public class HandleAlerts {
 
 	public static void main(String[] args) {
 		//Setting the chrome driver path for Java project to locate
-		System.setProperty("webdriver.chrome.driver", "C:\\Browser_WebDrivers\\chromedriver-win64\\chromedriver.exe");
+		WebDriver driver = Browser.start();
 		
-		WebDriver driver = new ChromeDriver();
-		
-		driver.manage().window().maximize();
 		
 		//
-		driver.get("https://testautomationpractice.blogspot.com/");
+		driver.get(Browser.address("practice", "https://testautomationpractice.blogspot.com/"));
 		
 		WebElement btnSimpleAlert = driver.findElement(By.id("alertBtn"));
 		WebElement btnConfirmAlert = driver.findElement(By.id("confirmBtn"));
@@ -38,14 +34,7 @@ public class HandleAlerts {
 		at.sendKeys("Parth Gawli");
 		at.accept();
 		
-		
-		
-		
-		
-		
-		
-		
-		
+		Browser.close(driver);
 		
 	}
 

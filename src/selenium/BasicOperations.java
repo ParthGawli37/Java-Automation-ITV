@@ -3,7 +3,6 @@ package selenium;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
 
 
@@ -11,14 +10,11 @@ public class BasicOperations {
 
 	public static void main(String[] args) {
 				//Setting the chrome driver path for Java project to locate
-				System.setProperty("webdriver.chrome.driver", "C:\\Users\\parth\\Browser_WebDrivers\\chromedriver-win64\\chromedriver.exe");
+				WebDriver driver = Browser.start();
 				
-				WebDriver driver = new ChromeDriver();
-				
-				driver.manage().window().maximize();
 				
 				//
-				driver.get("https://testautomationpractice.blogspot.com/");
+				driver.get(Browser.address("practice", "https://testautomationpractice.blogspot.com/"));
 				
 				WebElement edtName = driver.findElement(By.id("name"));
 				edtName.clear();
@@ -71,9 +67,9 @@ public class BasicOperations {
 //				drpColors.selectByIndex(1);
 //				
 //				drpColors.deselectAll();
-				
-				
-				
+		
+		Browser.close(driver);
+		
 	}
 
 }
