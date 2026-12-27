@@ -6,7 +6,6 @@ import java.util.NoSuchElementException;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
 
@@ -14,12 +13,11 @@ public class FluentWaitExample {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
-		WebDriver driver = new ChromeDriver();
+		WebDriver driver = Browser.start();
 		
-		driver.manage().window().maximize();
 		
 		//
-		driver.get("https://www.webdriveruniversity.com/Ajax-Loader/index.html");
+		driver.get(Browser.address("loader", "https://www.webdriveruniversity.com/Ajax-Loader/index.html"));
 		
 		Wait<WebDriver> wait = new FluentWait<>(driver)
 				.withTimeout(Duration.ofSeconds(20))
@@ -31,9 +29,7 @@ public class FluentWaitExample {
 		System.out.println("Button clicked");
 		
 		
-		driver.quit();
-		
-		
+		Browser.close(driver);
 		
 	}
 

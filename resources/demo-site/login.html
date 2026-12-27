@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login practice</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #2c2620; background: #f8f5f0; }
+  .note { background: #2c2620; color: #fff; padding: 6px 20px; font-size: 14px; }
+  main { max-width: 860px; margin: 24px auto; padding: 0 20px; }
+  section { background: #fff; border: 1px solid #e2dacf; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  h1 { font-size: 26px; } h2 { font-size: 18px; margin: 0 0 10px; }
+  button { font: inherit; padding: 8px 14px; border: 1px solid #a2551c; border-radius: 6px; background: #fff; color: #8a4513; cursor: pointer; }
+  input, textarea { font: inherit; padding: 8px 10px; border: 1px solid #b5a896; border-radius: 6px; }
+  table { border-collapse: collapse; } th, td { border: 1px solid #e2dacf; padding: 6px 12px; text-align: left; }
+</style>
+</head>
+<body>
+<div class="note">Local practice page for test automation.</div>
+<main>
+<h1>Login</h1>
+<section><form>
+  <label>Username <input name="username"></label> <label>Password <input name="password" type="password"></label> <button type="submit">Login</button>
+  <p id="message" role="status"></p></form></section>
+<script>
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.target;
+  document.getElementById('message').textContent =
+    form.username.value === 'Admin' && form.password.value === 'admin123' ? 'Welcome, Admin' : 'Invalid credentials';
+});
+</script>
+</main>
+</body>
+</html>

@@ -4,18 +4,16 @@ import java.util.Set;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 
 public class HandleMultiTabWin {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
-		WebDriver driver = new ChromeDriver();
+		WebDriver driver = Browser.start();
 		
-		driver.manage().window().maximize();
 		
 		//
-		driver.get("https://testautomationpractice.blogspot.com/");
+		driver.get(Browser.address("practice", "https://testautomationpractice.blogspot.com/"));
 		
 		String parentWin = driver.getWindowHandle();
 		driver.findElement(By.xpath("//button[text()='New Tab']")).click();
@@ -44,47 +42,7 @@ public class HandleMultiTabWin {
 			}
 		}
 		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+		Browser.close(driver);
 		
 	}
 
